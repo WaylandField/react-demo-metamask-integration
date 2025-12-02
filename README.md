@@ -1,6 +1,6 @@
 ## This is a demo for MetaMask wallet integration in a React application.
 
-###Features Implemented:
+### Features Implemented:
 
 ##### Connect your MetaMask wallet
 ##### View your wallet address (shortened format)
