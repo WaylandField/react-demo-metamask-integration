@@ -75,20 +75,27 @@ const MetaMaskWallet = () => {
             <div style={{ border: '1px solid #ddd', borderRadius: '5px', padding: '15px', maxWidth: '400px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '15px' }}>
                 <h3 style={{ margin: 0 }}>Wallet Connected</h3>
-                <button 
-                  onClick={disconnectWallet}
-                  style={{
-                    backgroundColor: '#ff4d4d',
-                    color: 'white',
-                    border: 'none',
-                    padding: '5px 10px',
-                    borderRadius: '3px',
-                    cursor: 'pointer',
-                    fontSize: '12px'
-                  }}
-                >
-                  Disconnect
-                </button>
+                <div style={{ position: 'relative', display: 'inline-block' }}>
+                  <button 
+                    onClick={() => {
+                      // Note: This only clears our app's state.
+                      // Actual disconnection from MetaMask must be done in the MetaMask extension.
+                      disconnectWallet();
+                    }}
+                    style={{
+                      backgroundColor: '#ff4d4d',
+                      color: 'white',
+                      border: 'none',
+                      padding: '5px 10px',
+                      borderRadius: '3px',
+                      cursor: 'pointer',
+                      fontSize: '12px'
+                    }}
+                    title="Disconnect from this app (note: this doesn't disconnect from MetaMask extension)"
+                  >
+                    Disconnect
+                  </button>
+                </div>
               </div>
               
               <div style={{ marginBottom: '10px' }}>

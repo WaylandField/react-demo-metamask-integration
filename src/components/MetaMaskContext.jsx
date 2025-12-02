@@ -54,14 +54,29 @@ export const MetaMaskProvider = ({ children }) => {
   };
 
   // Disconnect wallet
-  const disconnectWallet = () => {
+const disconnectWallet = async () => {
+  try {
+    if (window.ethereum) {
+      // Revoke permissions to properly disconnect from MetaMask
+      await window.ethereum.request({
+        method: 'wallet_revokePermissions',
+        params: [{
+          eth_accounts: {}
+        }]
+      });
+    }
+  } catch (error) {
+    console.warn('Failed to revoke permissions:', error);
+  } finally {
+    // Clear local state regardless of whether revoking permissions succeeded
     setWallet({
       isConnected: false,
       address: null,
       chainId: null,
       error: null
     });
-  };
+  }
+};
 
   // Format wallet address (shortened)
   const shortenAddress = (address) => {
@@ -79,7 +94,7 @@ export const MetaMaskProvider = ({ children }) => {
   // Handle account changes
   const handleAccountsChanged = (accounts) => {
     if (accounts.length === 0) {
-      // Disconnected
+      // Disconnected from MetaMask
       disconnectWallet();
     } else {
       // Account changed

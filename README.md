@@ -1,5 +1,8 @@
 ## This is a demo for MetaMask wallet integration in a React application.
 
+### Demo
+https://www.loom.com/share/f3539b69874a4cb78f1d9ec709213e8e
+
 ### Features Implemented:
 
 ##### Connect your MetaMask wallet
